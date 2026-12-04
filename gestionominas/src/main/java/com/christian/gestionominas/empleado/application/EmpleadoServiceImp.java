@@ -3,37 +3,18 @@ package com.christian.gestionominas.empleado.application;
 import com.christian.gestionominas.empleado.domain.Empleado;
 import com.christian.gestionominas.empleado.domain.EmpleadoRepository;
 import com.christian.gestionominas.empleado.domain.EmpleadoService;
-import com.christian.gestionominas.empleado.infrastructure.persistence.EmpleadoRepositoryImp;
+import org.springframework.stereotype.Service;
 
 import java.util.Iterator;
 import java.util.List;
 
+@Service
 public class EmpleadoServiceImp implements EmpleadoService {
 
-    /**
-     * @param empRepo
-     * @param nomRepo
-     * @param ruta
-     * @param rutaEmpleadosNuevos
-     * @param rutaCopiaSeguridad
-     */
-    EmpleadoRepository empRepo = new EmpleadoRepositoryImp();
-    NominaRepository nomRepo = new NominaRepositoryImp();
-    String ruta = "src/main/resources/empleados.txt";
-    String rutaEmpleadosNuevos = "src/main/resources/empleadosNuevos.txt";
-    String rutaCopiaSeguridad = "src/main/resources/copiaSeguridad.txt";
+    private final EmpleadoRepository empRepo;
 
-    /**
-     * Este metodo recoge la lista de empleado que le da EmpleadoRepository y la muestra por consola
-     */
-    @Override
-    public void mostrarEmpleadosTxt() {
-        List<Empleado> listaEmpleado = empRepo.obtenerEmpleadosTxt(ruta);
-        Iterator iter = listaEmpleado.iterator();
-        while (iter.hasNext()){
-            Empleado emp = (Empleado) iter.next();
-            emp.imprime();
-        }
+    public EmpleadoServiceImp(EmpleadoRepository empRepo) {
+        this.empRepo = empRepo;
     }
 
     /**
@@ -48,23 +29,13 @@ public class EmpleadoServiceImp implements EmpleadoService {
     }
 
     /**
-     * El siguiente metodo le envia a modifyEmployeeById los parametros que requiere para
-     * modificar el empleado mediante Id
-     * @param emp
-     */
-    @Override
-    public void modificarEmpleadoPorId(Empleado emp) {
-        empRepo.modifyEmployeeByDNITxt(emp, ruta);
-    }
-
-    /**
      * Este metodo actualiza un empleado ya existe en la base de datos.
      * @param emp
      * @return
      */
     @Override
-    public boolean actualizarEmpleadoDB(Empleado emp) {
-        return empRepo.modifyEmployeeByDNIDB(emp);
+    public Empleado actualizarEmpleadoDB(Empleado emp) {
+        return empRepo.saveEmployeeByDNIDB(emp);
     }
 
     /**
@@ -73,20 +44,8 @@ public class EmpleadoServiceImp implements EmpleadoService {
      * @return
      */
     @Override
-    public boolean altaEmpleado(Empleado emp) {
-        boolean doneEmpleado = empRepo.insertEmployeeDB(emp);
-        Nomina nomina = new Nomina();
-        boolean doneNomina = nomRepo.insertNomina(nomina.sueldo(emp), emp.dni);
-        if(doneEmpleado && doneNomina){
-            return true;
-        }else {
-            return false;
-        }
-    }
-
-    @Override
-    public boolean altaEmpleado() {
-        return empRepo.insertEmployeeFromTxtToDB(rutaEmpleadosNuevos);
+    public Empleado altaEmpleado(Empleado emp) {
+        return empRepo.saveEmployeeByDNIDB(emp);
     }
 
     @Override
@@ -95,17 +54,12 @@ public class EmpleadoServiceImp implements EmpleadoService {
     }
 
     @Override
-    public Empleado obtenerEmpleado(Integer id) {
+    public Empleado obtenerEmpleadoPorID(Integer id) {
         return empRepo.obtenerEmpleadoById(id);
     }
 
     @Override
     public List<Empleado> obtenerEmpleadosDB() {
         return empRepo.obtenerEmpleadoDB();
-    }
-
-    @Override
-    public List<Empleado> buscarEmpleadosFormulario(String nombre, String dni, String sexo, Integer categoria, Integer anyos) {
-        return empRepo.obtenerEmpleadosBDFiltrados(nombre, dni, String.valueOf(sexo), categoria, anyos);
     }
 }

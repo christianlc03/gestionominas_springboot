@@ -10,11 +10,10 @@ import org.springframework.web.bind.annotation.*;
 @Controller
 public class EmpleadoController {
 
-    EmpleadoService empSer = new EmpleadoServiceImp();
-    NominaService nomSer = new NominaServiceImp();
+    private final EmpleadoService empSer;
 
-    public EmpleadoController(){
-
+    public EmpleadoController(EmpleadoService empSer){
+        this.empSer = empSer;
     }
 
     @GetMapping("/")
