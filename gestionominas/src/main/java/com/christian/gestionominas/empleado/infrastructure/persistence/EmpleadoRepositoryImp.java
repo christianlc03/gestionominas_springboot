@@ -40,7 +40,7 @@ public class EmpleadoRepositoryImp implements EmpleadoRepository {
     }
 
     @Override
-    public Empleado saveEmployeeByDNIDB(Empleado emp) {
+    public Empleado saveEmployeeDB(Empleado emp) {
         EmpleadoEntity empleadoEntity = empleadoMapper.toEntity(emp);
         if(empleadoEntity.getId_empleado() == null){
             em.persist(empleadoEntity);

@@ -7,5 +7,5 @@ public interface EmpleadoRepository {
     List<Empleado> obtenerEmpleadoDB();
     Empleado obtenerEmpleadoByDNI(String empleadoDNI);
     Empleado obtenerEmpleadoById(Integer id);
-    Empleado saveEmployeeByDNIDB(Empleado emp);
+    Empleado saveEmployeeDB(Empleado emp);
 }

@@ -35,7 +35,7 @@ public class EmpleadoServiceImp implements EmpleadoService {
      */
     @Override
     public Empleado actualizarEmpleadoDB(Empleado emp) {
-        return empRepo.saveEmployeeByDNIDB(emp);
+        return empRepo.saveEmployeeDB(emp);
     }
 
     /**
@@ -45,7 +45,7 @@ public class EmpleadoServiceImp implements EmpleadoService {
      */
     @Override
     public Empleado altaEmpleado(Empleado emp) {
-        return empRepo.saveEmployeeByDNIDB(emp);
+        return empRepo.saveEmployeeDB(emp);
     }
 
     @Override
