@@ -13,7 +13,7 @@ public class CalculadoraSueldo {
      */
     public static double sueldo(Empleado emp){
         double sueldo = 0f;
-        sueldo = SUELDO_BASE[emp.getCategoria()-1] + 5000 * emp.anyos;
+        sueldo = SUELDO_BASE[emp.getCategoria()-1] + 5000 * emp.getAnyos();
         return sueldo;
     }
 }

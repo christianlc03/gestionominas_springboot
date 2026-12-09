@@ -1,0 +1,110 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #ffffff;
+    color: #111111;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+/* línea roja decorativa debajo del título */
+h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 5px;
+    background: #e10600;
+    margin-top: 10px;
+}
+
+/* ---------- Menú: cada celda es un botón ---------- */
+table {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 26px;
+    border: none;
+    border-collapse: separate;
+    border-spacing: 0 14px; /* separación vertical entre botones */
+}
+
+td {
+    padding: 0;
+    border: none; /* anula el border="1" del HTML */
+}
+
+td a {
+    display: block;
+    padding: 16px 20px;
+    background: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border: 2px solid #111111;
+    border-left: 6px solid #e10600;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+td a:hover {
+    background: #e10600;
+    border-color: #e10600;
+    border-left-color: #111111;
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 #111111;
+}
+
+td a:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+}
+
+td a:focus-visible {
+    outline: 3px solid #e10600;
+    outline-offset: 3px;
+}
+
+/* Si algún día cambias la tabla por <ul class="menu">, también funciona */
+.menu {
+    list-style: none;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 40px;
+}
+
+.menu li + li {
+    margin-top: 14px;
+}
+
+.menu a {
+    display: block;
+    padding: 16px 20px;
+    background: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border: 2px solid #111111;
+    border-left: 6px solid #e10600;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.menu a:hover {
+    background: #e10600;
+    border-color: #e10600;
+    border-left-color: #111111;
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 #111111;
+}

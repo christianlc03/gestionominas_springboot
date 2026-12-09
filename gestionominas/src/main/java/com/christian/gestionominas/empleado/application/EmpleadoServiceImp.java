@@ -22,7 +22,7 @@ public class EmpleadoServiceImp implements EmpleadoService {
      */
     @Override
     public void mostrarEmpleadosDB() {
-        List<Empleado> listaEmpleado = empRepo.obtenerEmpleadoDB();
+        List<Empleado> listaEmpleado = empRepo.obtenerEmpleadosDB();
         for (Empleado elem:listaEmpleado){
             elem.imprime();
         }
@@ -60,6 +60,6 @@ public class EmpleadoServiceImp implements EmpleadoService {
 
     @Override
     public List<Empleado> obtenerEmpleadosDB() {
-        return empRepo.obtenerEmpleadoDB();
+        return empRepo.obtenerEmpleadosDB();
     }
 }

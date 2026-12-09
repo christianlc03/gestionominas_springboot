@@ -30,7 +30,7 @@ public class EmpleadoRepositoryImp implements EmpleadoRepository {
     }
 
     @Override
-    public List<Empleado> obtenerEmpleadoDB() {
+    public List<Empleado> obtenerEmpleadosDB() {
         List<EmpleadoEntity> listaEmpleadosEntity = em.createQuery("SELECT e FROM EmpleadoEntity e", EmpleadoEntity.class)
                 .getResultList();
 
@@ -103,15 +103,15 @@ public class EmpleadoRepositoryImp implements EmpleadoRepository {
 
     @Override
     public Empleado obtenerEmpleadoByDNI(String empleadoDNI) {
-        EmpleadoEntity empleadoEntity = (EmpleadoEntity) em.createQuery("SELECT e FROM EmpleadoEntity e WHERE e.dni_empleado = : empleadoDNI", EmpleadoEntity.class)
-                .setParameter("empleadoDNI", empleadoDNI);
+        EmpleadoEntity empleadoEntity = em.createQuery("SELECT e FROM EmpleadoEntity e WHERE e.dni_empleado = : empleadoDNI", EmpleadoEntity.class)
+                .setParameter("empleadoDNI", empleadoDNI).getSingleResult();
         return empleadoMapper.toDomain(empleadoEntity);
     }
 
     @Override
     public Empleado obtenerEmpleadoById(Integer id) {
-        EmpleadoEntity empleadoEntity = (EmpleadoEntity) em.createQuery("SELECT e FROM EmpleadoEntity e WHERE e.dni_empleado = : id", EmpleadoEntity.class)
-                .setParameter("id", id);
+        EmpleadoEntity empleadoEntity = em.createQuery("SELECT e FROM EmpleadoEntity e WHERE e.dni_empleado = : id", EmpleadoEntity.class)
+                .setParameter("id", id).getSingleResult();
         return empleadoMapper.toDomain(empleadoEntity);
     }
 }

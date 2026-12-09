@@ -1,0 +1,185 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #ffffff;
+    color: #111111;
+    min-height: 100vh;
+    padding: 80px 20px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 480px) minmax(0, 480px);
+    justify-content: center;
+    align-items: start;
+    column-gap: 32px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 5px;
+    background: #e10600;
+    margin-top: 10px;
+}
+
+/* el título y el enlace final ocupan las dos columnas */
+body > h1 {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+body > p {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+/* primer formulario a la izquierda, segundo a la derecha */
+body > form:nth-of-type(1) {
+    grid-column: 1;
+}
+
+body > form:nth-of-type(2) {
+    grid-column: 2;
+}
+
+/* ---------- Formularios (tarjetas) ---------- */
+body > form {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 40px;
+    padding: 32px;
+    border: 2px solid #111111;
+    border-left: 6px solid #e10600;
+}
+
+/* separación entre el formulario de búsqueda y el de edición */
+body > form + form {
+    margin-top: 40px;
+}
+
+body > form p {
+    margin-bottom: 20px;
+}
+
+body > form label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* el <br> del label sobra: el input ya baja solo */
+body > form label br {
+    display: none;
+}
+
+/* ---------- Campos ---------- */
+body > form input[type="text"],
+body > form input[type="number"] {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 2px solid #111111;
+    background: #ffffff;
+    color: #111111;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+body > form input[type="text"]:hover,
+body > form input[type="number"]:hover {
+    border-color: #e10600;
+}
+
+body > form input[type="text"]:focus,
+body > form input[type="number"]:focus {
+    outline: none;
+    border-color: #e10600;
+    box-shadow: 4px 4px 0 #111111;
+}
+
+/* campo de solo lectura (el DNI) */
+body > form input[readonly] {
+    background: #f0f0f0;
+    color: #777777;
+    border-style: dashed;
+    cursor: not-allowed;
+}
+
+body > form input[readonly]:hover,
+body > form input[readonly]:focus {
+    border-color: #111111;
+    box-shadow: none;
+}
+
+/* quitar las flechas de los campos numéricos */
+body > form input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+body > form input[type="number"]::-webkit-outer-spin-button,
+body > form input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ---------- Botón y enlace Cancelar ---------- */
+body > form button[type="submit"] {
+    padding: 14px 28px;
+    margin-right: 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    background: #111111;
+    color: #ffffff;
+    border: 2px solid #111111;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+body > form button[type="submit"]:hover {
+    background: #e10600;
+    border-color: #e10600;
+}
+
+body > form > a {
+    color: #111111;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 3px solid #e10600;
+    padding-bottom: 2px;
+}
+
+body > form > a:hover {
+    color: #e10600;
+}
+
+/* ---------- Enlace "Volver al inicio" ---------- */
+body > p {
+    margin-top: 30px;
+}
+
+body > p > a {
+    color: #111111;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 3px solid #e10600;
+    padding-bottom: 2px;
+}
+
+body > p > a:hover {
+    color: #e10600;
+}

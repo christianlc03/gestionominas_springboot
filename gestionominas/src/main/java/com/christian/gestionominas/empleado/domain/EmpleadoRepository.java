@@ -4,7 +4,7 @@ import java.util.List;
 
 public interface EmpleadoRepository {
 
-    List<Empleado> obtenerEmpleadoDB();
+    List<Empleado> obtenerEmpleadosDB();
     Empleado obtenerEmpleadoByDNI(String empleadoDNI);
     Empleado obtenerEmpleadoById(Integer id);
     Empleado saveEmployeeDB(Empleado emp);

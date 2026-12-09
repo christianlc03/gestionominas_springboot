@@ -33,24 +33,6 @@ public class EmpleadoController {
         return "formulario";
     }
 
-    @PostMapping("/empleado/filtrar")
-    public String obtenerNominaEmpleado(Model model, @RequestParam("dni_empleado") String DNI){
-        Empleado empleado = empSer.obtenerEmpleadoPorDNI(DNI);
-        Nomina nomina = new Nomina();
-        Nomina empleadoNomina = nomSer.obtenerNominaPorEmpleadoDNI(DNI);
-        if(empleado != null){
-            if(empleadoNomina.getEmpleado_dni() == null){
-                empleadoNomina.setEmpleado_dni(DNI);
-                empleadoNomina.setSueldo(nomina.sueldo(empleado));
-                nomSer.insertarNominaDB(empleadoNomina.getSueldo(), empleadoNomina.getEmpleado_dni());
-            }
-            model.addAttribute("nomina",empleadoNomina);
-        }else{
-            model.addAttribute("error","No se encontro el empleado o su nomina");
-        }
-        return "salarioEmpleado";
-    }
-
     @GetMapping("/empleado/editar")
     public String empleadoEditar(){
         return "empleadoEditar";

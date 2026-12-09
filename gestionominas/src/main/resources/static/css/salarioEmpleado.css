@@ -1,0 +1,129 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #ffffff;
+    color: #111111;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 5px;
+    background: #e10600;
+    margin-top: 10px;
+}
+
+/* Formulario */
+.formulario {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 40px;
+    padding: 32px;
+    border: 2px solid #111111;
+    border-left: 6px solid #e10600;
+}
+
+.formulario label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.formulario input[type="text"] {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 2px solid #111111;
+    background: #ffffff;
+    color: #111111;
+}
+
+.formulario input:focus {
+    outline: none;
+    border-color: #e10600;
+}
+
+.botones {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-guardar {
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    background: #111111;
+    color: #ffffff;
+    border: 2px solid #111111;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-guardar:hover {
+    background: #e10600;
+    border-color: #e10600;
+}
+
+.cancelar {
+    color: #111111;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 3px solid #e10600;
+    padding-bottom: 2px;
+}
+
+.cancelar:hover {
+    color: #e10600;
+}
+
+/* Tabla de resultado */
+.tabla {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 40px;
+    border-collapse: collapse;
+}
+
+.tabla th {
+    background: #111111;
+    color: #ffffff;
+    text-align: left;
+    padding: 18px 22px;
+    font-weight: 600;
+    border-bottom: 4px solid #e10600;
+}
+
+.tabla td {
+    padding: 18px 22px;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #dddddd;
+}
+
+.tabla td.sueldo {
+    font-weight: 800;
+    color: #e10600;
+}
