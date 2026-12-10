@@ -5,12 +5,14 @@ import com.christian.gestionominas.empleado.infrastructure.persistence.EmpleadoE
 import com.christian.gestionominas.nomina.domain.Nomina;
 import com.christian.gestionominas.nomina.domain.NominaRepository;
 import com.christian.gestionominas.nomina.domain.NominaRepositoryJPA;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+@Primary
 @Repository
-public class NominaRepositoryImplJPA implements NominaRepository {
+public class NominaRepositoryImplJPA implements NominaRepository{
 
     private final NominaRepositoryJPA nominaRepositoryJPA;
     private final EmpleadoRepository empleadoRepository;

@@ -35,4 +35,8 @@ public class NominaEntity {
     public NominaEntity() {
 
     }
+
+    public Integer getNomina_id() {
+        return nomina_id;
+    }
 }

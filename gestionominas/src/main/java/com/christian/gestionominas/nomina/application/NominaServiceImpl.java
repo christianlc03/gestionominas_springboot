@@ -7,6 +7,7 @@ import com.christian.gestionominas.nomina.domain.Nomina;
 import com.christian.gestionominas.nomina.domain.NominaRepository;
 import com.christian.gestionominas.nomina.domain.NominaService;
 import com.christian.gestionominas.nomina.infraestructure.persistence.NominaRepositoryImpl;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

@@ -43,4 +43,12 @@ public class EmpleadoEntity {
     public EmpleadoEntity() {
 
     }
+
+    public void setId_empleado(Integer id_empleado) {
+        this.id_empleado = id_empleado;
+    }
+
+    public Integer getId_empleado() {
+        return id_empleado;
+    }
 }

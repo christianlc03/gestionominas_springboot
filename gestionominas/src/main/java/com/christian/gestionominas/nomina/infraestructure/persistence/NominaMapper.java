@@ -7,9 +7,10 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface NominaMapper {
 
-    @Mapping(source = "nomina_id", target = "nomina_id")
+    //Como hay una variable con el mismo nombre en ambios objetos no es necesario
+    //poner el @Mapping con el source y el target
     Nomina toDomain(NominaEntity nominaEntity);
 
-    @Mapping(source = "nomina_id", target = "nomina_id")
+    //Lo mismo que el comentario de arriba
     NominaEntity toEntity(Nomina nomina);
 }
