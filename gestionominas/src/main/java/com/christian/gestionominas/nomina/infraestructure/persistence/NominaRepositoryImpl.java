@@ -5,10 +5,12 @@ import com.christian.gestionominas.nomina.domain.Nomina;
 import com.christian.gestionominas.nomina.domain.NominaRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+@Primary
 @Repository
 public class NominaRepositoryImpl implements NominaRepository {
 
@@ -33,8 +35,10 @@ public class NominaRepositoryImpl implements NominaRepository {
 
     @Override
     public Nomina obtenerNominaPorEmpleadoDB(String empleadoDNI) {
-        NominaEntity nominaEntity = em.createQuery("SELECT e FROM NominaEntity e WHERE e.empleadoEntity.dni_empleado = :empleadoDNI", NominaEntity.class)
+        NominaEntity nominaEntity = em.createQuery("SELECT e FROM NominaEntity e WHERE e.empleadoEntity.dni = :empleadoDNI", NominaEntity.class)
                 .setParameter("empleadoDNI", empleadoDNI).getSingleResult();
+        System.out.println("ESTO ES EL REPO DE NOMINA");
+        System.out.println(nominaEntity.toString());
         return nominaMapper.toDomain(nominaEntity);
     }
 

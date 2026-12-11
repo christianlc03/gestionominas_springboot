@@ -19,7 +19,7 @@ public class Empleado extends Persona {
      * @param anyos
      * @throws DatosNoCorrectosException
      */
-    public Empleado(int empleado_id, String nombre, String dni, char sexo, int categoria, int anyos) throws DatosNoCorrectosException {
+    public Empleado(int empleado_id, String nombre, String dni, char sexo, Integer categoria, Integer anyos) throws DatosNoCorrectosException {
         super(nombre, dni, sexo);
         if(categoria < 1 || categoria > 10 || anyos < 0){
             throw new DatosNoCorrectosException("---- Datos no correctos ----");
@@ -53,7 +53,7 @@ public class Empleado extends Persona {
      * Metodo que devuelve la categoria
      * @return
      */
-    public int getCategoria(){
+    public Integer getCategoria(){
         return this.categoria;
     }
 
@@ -65,7 +65,7 @@ public class Empleado extends Persona {
         this.categoria = categoria;
     }
 
-    public int getAnyos(){
+    public Integer getAnyos(){
         return anyos;
     }
 
@@ -102,6 +102,7 @@ public class Empleado extends Persona {
     @Override
     public String toString() {
         return "Empleado{" +
+                "id=" + id +
                 "categoria=" + categoria +
                 ", anyos=" + anyos +
                 ", nombre='" + nombre + '\'' +

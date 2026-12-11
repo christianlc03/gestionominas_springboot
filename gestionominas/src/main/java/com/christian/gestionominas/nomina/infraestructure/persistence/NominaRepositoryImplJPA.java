@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-@Primary
+
 @Repository
 public class NominaRepositoryImplJPA implements NominaRepository{
 

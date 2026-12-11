@@ -103,14 +103,14 @@ public class EmpleadoRepositoryImp implements EmpleadoRepository {
 
     @Override
     public Empleado obtenerEmpleadoByDNI(String empleadoDNI) {
-        EmpleadoEntity empleadoEntity = em.createQuery("SELECT e FROM EmpleadoEntity e WHERE e.dni_empleado = : empleadoDNI", EmpleadoEntity.class)
+        EmpleadoEntity empleadoEntity = em.createQuery("SELECT e FROM EmpleadoEntity e WHERE e.dni = : empleadoDNI", EmpleadoEntity.class)
                 .setParameter("empleadoDNI", empleadoDNI).getSingleResult();
         return empleadoMapper.toDomain(empleadoEntity);
     }
 
     @Override
     public Empleado obtenerEmpleadoById(Integer id) {
-        EmpleadoEntity empleadoEntity = em.createQuery("SELECT e FROM EmpleadoEntity e WHERE e.dni_empleado = : id", EmpleadoEntity.class)
+        EmpleadoEntity empleadoEntity = em.createQuery("SELECT e FROM EmpleadoEntity e WHERE e.dni = : id", EmpleadoEntity.class)
                 .setParameter("id", id).getSingleResult();
         return empleadoMapper.toDomain(empleadoEntity);
     }

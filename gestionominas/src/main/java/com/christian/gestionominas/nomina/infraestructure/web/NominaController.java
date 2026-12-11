@@ -21,6 +21,8 @@ public class NominaController {
     @PostMapping("/empleado/filtrar")
     public String obtenerNominaEmpleado(Model model, @RequestParam("dni_empleado") String DNI){
         Nomina nomina = nomSer.obtenerNominaPorEmpleadoDNI(DNI);
+        System.out.println("ESTO ES EL CONTROLLER DE NOMINA");
+        System.out.println(nomina.toString());
         model.addAttribute("nomina", nomina);
         return "salarioEmpleado";
     }

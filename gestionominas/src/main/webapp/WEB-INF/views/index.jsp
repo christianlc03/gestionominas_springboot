@@ -11,13 +11,13 @@
   <h1>Nominas</h1>
   <table border="1">
   <tr>
-    <td><a href="/crud_tomcat/empleados">Listar empleados</a></td>
+    <td><a href="/empleados">Listar empleados</a></td>
   </tr>
   <tr>
-    <td><a href="/crud_tomcat/empleado/filtrar">Mostrar salario de un empleado</a></td>
+    <td><a href="/empleado/filtrar">Mostrar salario de un empleado</a></td>
   </tr>
   <tr>
-      <td><a href="/crud_tomcat/empleado/editar">Modificar los datos de un empleado</a></td>
+      <td><a href="/empleado/editar">Modificar los datos de un empleado</a></td>
     </tr>
 </table>
 </body>

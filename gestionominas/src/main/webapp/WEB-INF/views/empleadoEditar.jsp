@@ -12,7 +12,7 @@
 
     <h1>Listado de empleados</h1>
 
-    <form action="${pageContext.request.contextPath}/empleado/buscar" method="post">
+    <form action="/empleado/buscar" method="post">
             <input type="hidden" name="id" value="${empleado.id}">
 
             <p>
@@ -26,7 +26,7 @@
         </form>
 
 
-        <form action="${pageContext.request.contextPath}/empleado/${empleado.id}/modificar" method="post">
+        <form action="/empleado/${empleado.id}/modificar" method="post">
                 <p>
                     <label>Nombre: <br>
                         <input type="text" name="nombre" value="${empleado.nombre}">

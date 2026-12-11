@@ -39,4 +39,13 @@ public class NominaEntity {
     public Integer getNomina_id() {
         return nomina_id;
     }
+
+    @Override
+    public String toString() {
+        return "NominaEntity{" +
+                "nomina_id=" + nomina_id +
+                ", sueldo=" + sueldo +
+                ", empleadoEntity=" + empleadoEntity +
+                '}';
+    }
 }

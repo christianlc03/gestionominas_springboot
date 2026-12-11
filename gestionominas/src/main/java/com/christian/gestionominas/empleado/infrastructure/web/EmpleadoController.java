@@ -25,6 +25,7 @@ public class EmpleadoController {
     @GetMapping("/empleados")
     public String listar(Model model){
         model.addAttribute("empleados", empSer.obtenerEmpleadosDB());
+        empSer.mostrarEmpleadosDB();
         return "empleados";
     }
 

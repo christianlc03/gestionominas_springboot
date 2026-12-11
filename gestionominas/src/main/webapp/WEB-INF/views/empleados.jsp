@@ -26,17 +26,16 @@
                 <td>${p.sexo}</td>
                 <td>${p.categoria}</td>
                 <td>${p.anyos}</td>
-                <td>
-                    <a href="${pageContext.request.contextPath}/empresa?accion=editar&id=${p.id}">Editar</a>
-
-                    <form action="${pageContext.request.contextPath}/productos" method="post"
-                          style="display:inline"
-                          onsubmit="return confirm('¿Seguro que quieres borrar este producto?');">
-                        <input type="hidden" name="accion" value="borrar">
-                        <input type="hidden" name="id" value="${p.id}">
-                        <button type="submit">Borrar</button>
-                    </form>
-                </td>
+<%--                <td>--%>
+<%--                    --%>
+<%--                    <form action="${pageContext.request.contextPath}/productos" method="post"--%>
+<%--                          style="display:inline"--%>
+<%--                          onsubmit="return confirm('¿Seguro que quieres borrar este producto?');">--%>
+<%--                        <input type="hidden" name="accion" value="borrar">--%>
+<%--                        <input type="hidden" name="id" value="${p.id}">--%>
+<%--                        <button type="submit">Borrar</button>--%>
+<%--                    </form>--%>
+<%--                </td>--%>
             </tr>
         </c:forEach>
     </table>
