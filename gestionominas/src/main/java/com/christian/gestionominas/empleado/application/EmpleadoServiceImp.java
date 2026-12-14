@@ -30,7 +30,7 @@ public class EmpleadoServiceImp implements EmpleadoService {
 
     /**
      * Este metodo actualiza un empleado ya existe en la base de datos.
-     * @param emp
+     * @param emp Empleado que quieres actualizar
      * @return
      */
     @Override
@@ -39,8 +39,8 @@ public class EmpleadoServiceImp implements EmpleadoService {
     }
 
     /**
-     *
-     * @param emp
+     * Este metodo da de alta un empleado, ACTUALMENTE NO SE USA
+     * @param emp Empleado que quieres dar de alta
      * @return
      */
     @Override
@@ -48,16 +48,30 @@ public class EmpleadoServiceImp implements EmpleadoService {
         return empRepo.saveEmployeeDB(emp);
     }
 
+    /**
+     * Este metodo obtiene un empleado buscandolo por su dni
+     * @param empleadoDNI El dni por el que va a buscar el empleado
+     * @return
+     */
     @Override
     public Empleado obtenerEmpleadoPorDNI(String empleadoDNI) {
         return empRepo.obtenerEmpleadoByDNI(empleadoDNI);
     }
 
+    /**
+     * Este metodo obtiene un empleado buscandolo por un parametro de entrada
+     * @param id El parametro de busqueda del empleado es su id.
+     * @return
+     */
     @Override
     public Empleado obtenerEmpleadoPorID(Integer id) {
         return empRepo.obtenerEmpleadoById(id);
     }
 
+    /**
+     * Es metodo devuelve una lista con todos los empleados de la base de datos
+     * @return Lista de objetos empleados
+     */
     @Override
     public List<Empleado> obtenerEmpleadosDB() {
         return empRepo.obtenerEmpleadosDB();
