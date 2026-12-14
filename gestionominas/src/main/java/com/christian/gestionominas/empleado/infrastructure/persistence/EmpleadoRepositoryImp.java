@@ -8,6 +8,7 @@ import com.christian.gestionominas.empleado.infrastructure.persistence.dao.Emple
 import com.christian.gestionominas.nomina.domain.Nomina;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
 
 import java.io.*;
@@ -39,6 +40,7 @@ public class EmpleadoRepositoryImp implements EmpleadoRepository {
         return listaEmpleados;
     }
 
+    @Transactional
     @Override
     public Empleado saveEmployeeDB(Empleado emp) {
         EmpleadoEntity empleadoEntity = empleadoMapper.toEntity(emp);
@@ -46,7 +48,9 @@ public class EmpleadoRepositoryImp implements EmpleadoRepository {
             em.persist(empleadoEntity);
             return empleadoMapper.toDomain(empleadoEntity);
         }else{
-            return empleadoMapper.toDomain(em.merge(empleadoEntity));
+            System.out.println(empleadoEntity);
+            EmpleadoEntity empleadoModificado = em.merge(empleadoEntity);
+            return empleadoMapper.toDomain(empleadoModificado);
         }
     }
 

@@ -50,4 +50,16 @@ public class EmpleadoEntity {
     public Integer getId_empleado() {
         return id_empleado;
     }
+
+    @Override
+    public String toString() {
+        return "EmpleadoEntity{" +
+                "id_empleado=" + id_empleado +
+                ", nombre='" + nombre + '\'' +
+                ", dni='" + dni + '\'' +
+                ", sexo=" + sexo +
+                ", categoria=" + categoria +
+                ", anyos=" + anyos +
+                '}';
+    }
 }
