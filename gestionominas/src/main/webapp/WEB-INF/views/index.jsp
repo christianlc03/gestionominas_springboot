@@ -19,6 +19,14 @@
   <tr>
       <td><a href="/empleado/editar">Modificar los datos de un empleado</a></td>
     </tr>
+    <tr>
+      <td>
+        <form action="${pageContext.request.contextPath}/logout" method="post">
+          <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+            <input type="submit" value="Sign Out"/>
+        </form>
+      </td>
+    </tr>
 </table>
 </body>
 </html>

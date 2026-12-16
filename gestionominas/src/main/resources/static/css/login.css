@@ -1,0 +1,116 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #ffffff;
+    color: #111111;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 5px;
+    background: #e10600;
+    margin-top: 10px;
+}
+
+/* ---------- Mensajes de error / logout ---------- */
+.mensaje {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 26px;
+    padding: 14px 20px;
+    font-weight: 600;
+    border: 2px solid #111111;
+    border-left: 6px solid #111111;
+}
+
+.mensaje.error {
+    color: #e10600;
+    border-color: #e10600;
+    border-left-color: #e10600;
+}
+
+/* ---------- Formulario ---------- */
+form {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mensaje + form {
+    margin-top: 14px;
+}
+
+input[type="text"],
+input[type="password"] {
+    padding: 16px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #111111;
+    background: #ffffff;
+    border: 2px solid #111111;
+    border-left: 6px solid #e10600;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #e10600;
+    border-left-color: #111111;
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 #111111;
+}
+
+button {
+    padding: 16px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    background: #111111;
+    color: #ffffff;
+    border: 2px solid #111111;
+    border-left: 6px solid #e10600;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    background: #e10600;
+    border-color: #e10600;
+    border-left-color: #111111;
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 #111111;
+}
+
+button:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+}
+
+button:focus-visible {
+    outline: 3px solid #e10600;
+    outline-offset: 3px;
+}

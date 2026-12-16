@@ -108,3 +108,44 @@ td a:focus-visible {
     transform: translate(-3px, -3px);
     box-shadow: 5px 5px 0 #111111;
 }
+
+/* ---------- Botón Sign Out ---------- */
+td form {
+    display: block;
+    margin: 0;
+}
+
+td input[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 16px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    background: #ffffff;
+    color: #111111;
+    border: 2px solid #111111;
+    border-left: 6px solid #e10600;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+td input[type="submit"]:hover {
+    background: #e10600;
+    color: #ffffff;
+    border-color: #e10600;
+    border-left-color: #111111;
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 #111111;
+}
+
+td input[type="submit"]:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+}
+
+td input[type="submit"]:focus-visible {
+    outline: 3px solid #e10600;
+    outline-offset: 3px;
+}
